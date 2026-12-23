@@ -53,7 +53,6 @@ exclude_cells:
   - {cell: "2026-11-phase1/*/qwen3.5-9b-gguf/*",                  reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
   - {cell: "2026-11-phase1/*/qwen3.6-27b-mtp-gguf/*",             reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
   - {cell: "2026-11-phase1/*/qwen3.6-35b-a3b-mtp-gguf/*",         reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
-  - {cell: "2026-12-vllm-fp8/gpqa/ministral-3-3b-reasoning-2512-otf-fp8/*", reason: "thinking budget not enforced: 357 rows over 15,040 thinking tokens, max 24,999 (2026-12-06)"}
 
 # A newer run replaces older runs cell by cell: once `run_id` has a cell for a
 # (base model, benchmark, prompt), the `replaces` runs' cells there are left out.
