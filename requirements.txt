@@ -11,4 +11,7 @@ docker
 matplotlib
 scipy
 statsmodels
-tokenizers
+# 1.0 removed Tokenizer.no_truncation()/no_padding(), which scripts/normalize_traces.py
+# calls before encode_batch; without no_padding() the batch pads to the longest sequence
+# and every token count is inflated. v1_clean.jsonl was built with 0.23.3.
+tokenizers>=0.19,<1.0
