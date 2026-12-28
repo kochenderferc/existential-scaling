@@ -48,11 +48,15 @@ sources:
     run_id: 2026-11-vllm-bf16
 
 # Cells left out of v1_clean.jsonl. {cell: "<run_id>/<benchmark>/<model_id>/<prompt>" (glob), reason: ...}
+# Each exclusion below names the run that replaces it. Checked 2026-12-28 against the
+# dataset tree: every replacement covers every benchmark its GGUF run had, so excluding
+# these folders drops no model x benchmark cell from v1. Do not delete these entries --
+# they are what keeps the unbudgeted GGUF rows from being counted alongside the re-runs.
 exclude_cells:
-  - {cell: "2026-11-phase1/*/deepseek-r1-distill-qwen-7b-gguf/*", reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
-  - {cell: "2026-11-phase1/*/qwen3.5-9b-gguf/*",                  reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
-  - {cell: "2026-11-phase1/*/qwen3.6-27b-mtp-gguf/*",             reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
-  - {cell: "2026-11-phase1/*/qwen3.6-35b-a3b-mtp-gguf/*",         reason: "no thinking budget; re-run on vLLM (2026-12-01)"}
+  - {cell: "2026-11-phase1/*/deepseek-r1-distill-qwen-7b-gguf/*", reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by deepseek-r1-distill-qwen-7b-fp8-dynamic-v100 (7 benchmarks)"}
+  - {cell: "2026-11-phase1/*/qwen3.5-9b-gguf/*",                  reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.5-9b-fp8-dynamic-v100 (7 benchmarks)"}
+  - {cell: "2026-11-phase1/*/qwen3.6-27b-mtp-gguf/*",             reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.6-27b-fp8 (8 benchmarks, MTP off)"}
+  - {cell: "2026-11-phase1/*/qwen3.6-35b-a3b-mtp-gguf/*",         reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.6-35b-a3b-fp8-v100 (7 benchmarks, MTP off)"}
 
 # A newer run replaces older runs cell by cell: once `run_id` has a cell for a
 # (base model, benchmark, prompt), the `replaces` runs' cells there are left out.
