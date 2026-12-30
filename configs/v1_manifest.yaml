@@ -44,8 +44,8 @@ sources:
   - prefix: ""                               # 2026-12 re-runs on MLAT 07 V100s (1Cat-vLLM, fp16 compute)
     models: ["*-v100"]
     run_id: 2026-12-vllm-v100
-  - prefix: ""                               # 2026-11 vLLM bf16 runs (BullshitBench, one GPQA cell)
-    run_id: 2026-11-vllm-bf16
+  - prefix: ""                               # 2026-11 vLLM bf16 runs (BullshitBench, one GPQA cell,
+    run_id: 2026-11-vllm-bf16                # and the two Ministral LiveCodeBench folders)
 
 # Cells left out of v1_clean.jsonl. {cell: "<run_id>/<benchmark>/<model_id>/<prompt>" (glob), reason: ...}
 # Each exclusion below names the run that replaces it. Checked 2026-12-28 against the
@@ -146,6 +146,14 @@ models:
   # the -fp8 folder is also study data
   ministral-3-3b-instruct-2512-gguf: {base_model: ministral-3-3b-instruct, backend: llama.cpp, quantization: Q8_0, tokenizer: unsloth/Ministral-3-3B-Instruct-2512-FP8}
   ministral-3-3b-instruct-2512-fp8:  {base_model: ministral-3-3b-instruct, backend: vllm,      quantization: FP8,  tokenizer: unsloth/Ministral-3-3B-Instruct-2512-FP8}
+  # LiveCodeBench only, served from the unquantized mistralai repos (vLLM default dtype),
+  # so these folders carry no quantization suffix and fall to the 2026-11-vllm-bf16 source.
+  # Same caps as every other cell: thinking_budget 15000 enforced, max_output_tokens 10000,
+  # context_window 32768. They share a base_model with the FP8 folders above, so the paper
+  # tables group them into one row per base model -- hence the mixed-precision note in the
+  # LiveCodeBench / GPQA table caption.
+  ministral-3-3b-instruct-2512:      {base_model: ministral-3-3b-instruct,  backend: vllm, quantization: bfloat16, tokenizer: mistralai/Ministral-3-3B-Instruct-2512}
+  ministral-3-3b-reasoning-2512:     {base_model: ministral-3-3b-reasoning, backend: vllm, quantization: bfloat16, tokenizer: mistralai/Ministral-3-3B-Reasoning-2512}
 
 checks:
   # (c) |thinking + answer - total| <= max(abs, rel * total). Re-counting text can differ
