@@ -220,6 +220,11 @@ prompts/*
 .claude
 .env.spark
 .env.overleaf
+# Catch every per-model/per-host env file, not just the ones named above: they carry
+# HF_TOKEN like .env.judge does, and .env.instruct / .env.reasoning / .env.base were
+# sitting untracked on the cluster, one `git add -A` away from being committed.
+.env.*
+!.env.example*
 
 # normalized trace sets (scripts/normalize_traces.py)
 /data/
