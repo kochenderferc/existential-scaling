@@ -57,6 +57,13 @@ exclude_cells:
   - {cell: "2026-11-phase1/*/qwen3.5-9b-gguf/*",                  reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.5-9b-fp8-dynamic-v100 (7 benchmarks)"}
   - {cell: "2026-11-phase1/*/qwen3.6-27b-mtp-gguf/*",             reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.6-27b-fp8 (8 benchmarks, MTP off)"}
   - {cell: "2026-11-phase1/*/qwen3.6-35b-a3b-mtp-gguf/*",         reason: "no thinking budget; re-run on vLLM (2026-12-01); replaced by qwen3.6-35b-a3b-fp8-v100 (7 benchmarks, MTP off)"}
+  # Unlike the four above, this one has no replacement: there is no FP8 Ministral LiveCodeBench
+  # run, so excluding it drops the Ministral Reasoning row from the LiveCodeBench table. Checked
+  # 2026-12-30 against v1_clean: 930 of 2681 rows think past the 15000 budget (max 25007, i.e. the
+  # whole 25000 request), while the same model's enforced FP8 cells top out at 15000/15001/15020
+  # on bullshit_bench/aa_omniscience/gpqa with zero overruns. The bf16 Instruct LiveCodeBench
+  # folder is kept: enable_thinking is false there, so the thinking budget does not apply to it.
+  - {cell: "2026-11-vllm-bf16/lcb/ministral-3-3b-reasoning-2512/*", reason: "thinking budget not enforced: 930/2681 rows think past 15000 (max 25007); pre-fix run, no FP8 LiveCodeBench re-run exists to replace it"}
 
 # A newer run replaces older runs cell by cell: once `run_id` has a cell for a
 # (base model, benchmark, prompt), the `replaces` runs' cells there are left out.
